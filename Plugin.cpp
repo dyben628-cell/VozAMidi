@@ -403,7 +403,7 @@ private:
     VozAMidi& proc;
     juce::Image image;
     Estilo estilo;
-    Zona grabar { "Grabar" }, exportar { "Exportar MIDI" };
+      Zona grabar { "Grabar" }, exportar { "Exportar MIDI" }, importar { "Importar audio" };
     juce::Slider gate, clar;
     std::unique_ptr<Link> gateLink, clarLink;
     std::unique_ptr<juce::FileChooser> chooser;
