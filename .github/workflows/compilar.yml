@@ -1,1 +1,23 @@
-
+name: Compilar
+on: [push, workflow_dispatch]
+jobs:
+  plugin:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+      - run: cmake --build build --config Release
+      - run: |
+          cd build/VozAMidi_artefacts/Release/VST3
+          cmake -E tar cf "$GITHUB_WORKSPACE/VozAMidi.zip" --format=zip "Voz a MIDI.vst3"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: VozAMidi-${{ runner.os }}
+          path: VozAMidi.zip
